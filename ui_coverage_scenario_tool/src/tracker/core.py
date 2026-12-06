@@ -15,21 +15,21 @@ logger = get_logger("UI_COVERAGE_TRACKER")
 
 
 class UICoverageTracker:
-    def __init__(self, app: str, settings: Settings | None = None):
+    def __init__(self, app: str, settings: Settings | None = None) -> None:
         self.app = AppKey(app)
         self.settings = settings or get_settings()
 
         self.storage = UICoverageTrackerStorage(self.settings)
         self.scenario: CoverageScenarioResult | None = None
 
-    def start_scenario(self, url: str | None, name: str):
+    def start_scenario(self, url: str | None, name: str) -> None:
         self.scenario = CoverageScenarioResult(
             url=url,
             app=AppKey(self.app),
             name=ScenarioName(name)
         )
 
-    def end_scenario(self):
+    def end_scenario(self) -> None:
         if self.scenario:
             self.storage.save_scenario_result(self.scenario)
 
@@ -40,7 +40,7 @@ class UICoverageTracker:
             selector: str,
             action_type: ActionType,
             selector_type: SelectorType,
-    ):
+    ) -> None:
         warnings.warn(
             "track_coverage is deprecated, use track_element instead.",
             DeprecationWarning,
@@ -53,7 +53,7 @@ class UICoverageTracker:
             selector_type=selector_type
         )
 
-    def track_page(self, url: str, page: str, priority: int):
+    def track_page(self, url: str, page: str, priority: int) -> None:
         if not self.scenario:
             logger.warning(
                 "No active scenario. Did you forget to call start_scenario? Calling: track_page"
@@ -75,7 +75,7 @@ class UICoverageTracker:
             selector: str,
             action_type: ActionType,
             selector_type: SelectorType,
-    ):
+    ) -> None:
         if not self.scenario:
             logger.warning(
                 "No active scenario. Did you forget to call start_scenario? Calling: track_element"
@@ -92,7 +92,7 @@ class UICoverageTracker:
             )
         )
 
-    def track_transition(self, from_page: str, to_page: str):
+    def track_transition(self, from_page: str, to_page: str) -> None:
         if not self.scenario:
             logger.warning(
                 "No active scenario. Did you forget to call start_scenario? Calling: track_transition"

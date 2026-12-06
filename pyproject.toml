@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ui-coverage-scenario-tool"
-version = "0.18.0"
+version = "0.19.0"
 description = "UI Coverage Scenario Tool tracks and visualizes UI test coverage, scenarios, pages, and transitions directly on your actual application."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "Apache-2.0"
@@ -73,6 +73,7 @@ include = ["ui_coverage_scenario_tool*"]
 exclude = ["ui_coverage_scenario_tool.tests*"]
 
 [tool.setuptools.package-data]
+"ui_coverage_scenario_tool" = ["py.typed"]
 "ui_coverage_scenario_tool.src.reports.templates" = ["index.html"]
 
 [tool.pytest.ini_options]
